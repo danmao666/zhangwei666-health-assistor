@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.health.assistant.mapper.ProfileMapper">
+    <resultMap id="BaseResultMap" type="com.health.assistant.entity.Profile">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="age" column="age"/>
+        <result property="gender" column="gender"/>
+        <result property="height" column="height"/>
+        <result property="weight" column="weight"/>
+        <result property="activityLevel" column="activity_level"/>
+        <result property="dietPreference" column="diet_preference"/>
+        <result property="healthGoal" column="health_goal"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="findByUserId" resultMap="BaseResultMap">
+        SELECT * FROM profiles WHERE user_id = #{userId}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO profiles (user_id, age, gender, height, weight, activity_level, diet_preference, health_goal)
+        VALUES (#{userId}, #{age}, #{gender}, #{height}, #{weight}, #{activityLevel}, #{dietPreference}, #{healthGoal})
+    </insert>
+
+    <update id="update">
+        UPDATE profiles SET age = #{age}, gender = #{gender}, height = #{height}, weight = #{weight},
+        activity_level = #{activityLevel}, diet_preference = #{dietPreference}, health_goal = #{healthGoal},
+        updated_at = CURRENT_TIMESTAMP WHERE user_id = #{userId}
+    </update>
+</mapper>

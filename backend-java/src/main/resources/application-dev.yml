@@ -1,0 +1,33 @@
+server:
+  port: 3001
+
+spring:
+  datasource:
+    url: jdbc:h2:file:../database/health;AUTO_SERVER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.health.assistant.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  secret: ${JWT_SECRET:health-assistant-dev-secret-key}
+  expiration: 604800000
+
+llm:
+  provider: openai
+  api-key: ${LLM_API_KEY:sk-your-api-key-here}
+  api-url: https://apihub.agnes-ai.com/v1/chat/completions
+  model: agnes-2.0-flash

@@ -1,0 +1,20 @@
+server:
+  port: 3001
+
+spring:
+  profiles:
+    active: dev
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  secret: ${JWT_SECRET:health-assistant-dev-secret-key}
+  expiration: 604800000
+
+llm:
+  provider: openai
+  api-key: ${LLM_API_KEY:sk-your-api-key-here}
+  api-url: https://apihub.agnes-ai.com/v1/chat/completions
+  model: agnes-2.0-flash

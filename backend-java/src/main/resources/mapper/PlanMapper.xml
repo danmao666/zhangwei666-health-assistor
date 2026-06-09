@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.health.assistant.mapper.PlanMapper">
+    <resultMap id="BaseResultMap" type="com.health.assistant.entity.Plan">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="weekStartDate" column="week_start_date"/>
+        <result property="dietPlan" column="diet_plan"/>
+        <result property="exercisePlan" column="exercise_plan"/>
+        <result property="weightContext" column="weight_context"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findByUserId" resultMap="BaseResultMap">
+        SELECT * FROM plans WHERE user_id = #{userId} ORDER BY week_start_date DESC
+    </select>
+
+    <select id="findByIdAndUserId" resultMap="BaseResultMap">
+        SELECT * FROM plans WHERE id = #{id} AND user_id = #{userId}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO plans (user_id, week_start_date, diet_plan, exercise_plan, weight_context)
+        VALUES (#{userId}, #{weekStartDate}, #{dietPlan}, #{exercisePlan}, #{weightContext})
+    </insert>
+
+    <delete id="deleteByIdAndUserId">
+        DELETE FROM plans WHERE id = #{id} AND user_id = #{userId}
+    </delete>
+</mapper>
